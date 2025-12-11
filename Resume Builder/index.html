@@ -1,0 +1,1346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Bio-Data Builder</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-color: #2c786c;
+            --secondary-color: #004445;
+            --light-bg: #f8f9fa;
+            --dark-text: #333;
+            --light-text: #666;
+            --border-color: #ddd;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            background-color: #f0f2f5;
+            color: var(--dark-text);
+            line-height: 1.6;
+        }
+
+        .container {
+            display: flex;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            gap: 20px;
+            min-height: 100vh;
+        }
+
+        /* Header Styles */
+        .header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Form Section */
+        .form-section {
+            flex: 1;
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            overflow-y: auto;
+            max-height: calc(100vh - 120px);
+        }
+
+        .form-section h2 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--border-color);
+            font-size: 1.3rem;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark-text);
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            font-size: 15px;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 2px rgba(44, 120, 108, 0.2);
+        }
+
+        .form-group textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        .form-section small {
+            color: var(--light-text);
+            font-size: 0.85rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 600;
+            transition: var(--transition);
+            margin-right: 10px;
+            margin-top: 5px;
+        }
+
+        .btn:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: #6c757d;
+        }
+
+        .btn-secondary:hover {
+            background-color: #5a6268;
+        }
+
+        .btn-add {
+            background-color: #28a745;
+            margin-top: 10px;
+            font-size: 14px;
+            padding: 8px 16px;
+        }
+
+        .btn-add:hover {
+            background-color: #218838;
+        }
+
+        .btn-remove {
+            background-color: #dc3545;
+            padding: 6px 12px;
+            font-size: 13px;
+        }
+
+        .btn-remove:hover {
+            background-color: #c82333;
+        }
+
+        /* Preview Section */
+        .preview-section {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .preview-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .theme-selector {
+            display: flex;
+            gap: 10px;
+        }
+
+        .theme-option {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: var(--transition);
+        }
+
+        .theme-option.active {
+            border-color: var(--dark-text);
+            transform: scale(1.1);
+        }
+
+        .theme-option:hover {
+            transform: scale(1.1);
+        }
+
+        /* Preview Container */
+        .preview-container {
+            flex: 1;
+            background: white;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .resume-preview {
+            flex: 1;
+            padding: 25px;
+            overflow-y: auto;
+            background-color: white;
+        }
+
+        .resume {
+            width: 100%;
+            min-height: 100%;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+            padding: 25px;
+            font-size: 14px;
+        }
+
+        /* Bio-Data Themes */
+        .resume.theme-traditional {
+            font-family: 'Times New Roman', Times, serif;
+            border: 2px solid #8b0000;
+        }
+
+        .resume.theme-modern {
+            font-family: 'Calibri', 'Trebuchet MS', sans-serif;
+        }
+
+        .resume.theme-elegant {
+            font-family: 'Georgia', serif;
+            background-color: #fefefe;
+        }
+
+        .resume.theme-minimal {
+            font-family: Arial, Helvetica, sans-serif;
+            border-left: 5px solid var(--primary-color);
+        }
+
+        /* Bio-Data Content */
+        .bio-header {
+            text-align: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--primary-color);
+        }
+
+        .bio-header h1 {
+            font-size: 2rem;
+            color: var(--secondary-color);
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .bio-header .personal-info {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 10px;
+            font-size: 0.9rem;
+        }
+
+        .bio-header .personal-info div {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+   /* EXTRA SMALL PHOTO VERSION */
+    .photo-placeholder {
+        width: 80px;  /* Even smaller */
+        height: 100px; /* Even smaller */
+        background-color: #f0f0f0;
+        border: 1px solid #bbb; /* Solid border instead of dashed */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 8px;
+        color: #666;
+        font-size: 0.65rem;
+        text-align: center;
+        padding: 3px;
+        border-radius: 2px;
+    }
+    
+    .photo-placeholder i {
+        font-size: 1.2rem;
+        margin-bottom: 3px;
+        display: block;
+    }
+    
+    .actual-photo {
+        width: 10px;
+        height: 10px;
+        object-fit: cover;
+        border: 1px solid #bbb;
+        border-radius: 2px;
+        display: none;
+        margin: 0 auto 5px;
+    }
+    
+    /* Photo in the top-right corner */
+    .bio-header.compact {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        text-align: left;
+        padding-top: 10px;
+    }
+    
+    .photo-container {
+        order: 2; /* Move photo to right side */
+        margin-left: 15px;
+        margin-top: 0;
+    }
+    
+    .header-content {
+        order: 1;
+        flex: 1;
+    }
+
+        .bio-section {
+            margin-bottom: 20px;
+        }
+
+        .bio-section h2 {
+            font-size: 1.2rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px 20px;
+            margin-bottom: 10px;
+        }
+
+        .info-item {
+            display: flex;
+            margin-bottom: 8px;
+        }
+
+        .info-label {
+            font-weight: 600;
+            min-width: 140px;
+            color: var(--dark-text);
+        }
+
+        .info-value {
+            color: var(--light-text);
+            flex: 1;
+        }
+
+        .family-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        .family-table th,
+        .family-table td {
+            border: 1px solid var(--border-color);
+            padding: 8px 10px;
+            text-align: left;
+        }
+
+        .family-table th {
+            background-color: #f8f9fa;
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .declaration {
+            font-style: italic;
+            margin-top: 25px;
+            padding-top: 15px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .signature-area {
+            margin-top: 30px;
+            text-align: right;
+        }
+
+        .signature-line {
+            width: 200px;
+            border-top: 1px solid var(--dark-text);
+            margin-left: auto;
+            margin-top: 30px;
+            text-align: center;
+            padding-top: 5px;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            flex-wrap: wrap;
+        }
+
+        .btn-download {
+            background-color: #28a745;
+        }
+
+        .btn-download:hover {
+            background-color: #218838;
+        }
+
+        .btn-reset {
+            background-color: #ffc107;
+            color: #212529;
+        }
+
+        .btn-reset:hover {
+            background-color: #e0a800;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .container {
+                flex-direction: column;
+            }
+            
+            .form-section, .preview-section {
+                width: 100%;
+            }
+            
+            .preview-section {
+                margin-top: 20px;
+            }
+            
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+                margin-bottom: 10px;
+            }
+        }
+        .photo{
+            width: 160px;
+            height: 140px;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1><i class="fas fa-user-circle"></i> Personal Bio-Data Builder</h1>
+        <p>Create a comprehensive personal bio-data with family details, personal information, and more</p>
+    </div>
+
+    <div class="container">
+        <!-- Form Section -->
+        <section class="form-section">
+            <h2><i class="fas fa-user"></i> Personal Information</h2>
+            
+            <div class="form-group">
+                <label for="fullName">Full Name</label>
+                <input type="text" id="fullName" placeholder="Enter your full name" value="Revathi">
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="fatherName">Father's Name</label>
+                    <input type="text" id="fatherName" placeholder="Father's name" value="Rajagopal">
+                </div>
+                <div class="form-group">
+                    <label for="motherName">Mother's Name</label>
+                    <input type="text" id="motherName" placeholder="Mother's name" value="Vijaya">
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="dateOfBirth">Date of Birth</label>
+                    <input type="text" id="dateOfBirth" placeholder="DD/MM/YYYY" value="02/03/1990">
+                </div>
+                <div class="form-group">
+                    <label for="gender">Gender</label>
+                    <select id="gender">
+                        <option>Male</option>
+                        <option>Female</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="maritalStatus">Marital Status</label>
+                    <select id="maritalStatus">
+                        <option>Single</option>
+                        <option selected>Married</option>
+                        <option>Divorced</option>
+                        <option>Widowed</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="nationality">Nationality</label>
+                    <input type="text" id="nationality" placeholder="Nationality" value="Indian">
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="text" id="phone" placeholder="Phone number" value="+91 8940746205">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" placeholder="Email address" value="victorevathi@gmail.com">
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="address">Current Address</label>
+                <textarea id="address">No 70, 2nd Floor, 3rd Cross Layout, K Channasandra, Bangalore,India.</textarea>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="height">Height</label>
+                    <input type="text" id="height" placeholder="Height in cm/ft" value="5'9'' (147 cm)">
+                </div>
+                <div class="form-group">
+                    <label for="weight">Weight</label>
+                    <input type="text" id="weight" placeholder="Weight in kg/lbs" value="47 kg">
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="religion">Religion</label>
+                <input type="text" id="religion" placeholder="Religion" value="Hindu">
+            </div>
+            
+            <div class="form-group">
+                <label for="languages">Languages Known</label>
+                <input type="text" id="languages" placeholder="Separate by commas" value="Tamil, English">
+                <small>Separate languages with commas</small>
+            </div>
+            
+            <h2><i class="fas fa-home"></i> Family Information</h2>
+            <div id="family-container">
+                <div class="family-item">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="familyName1">Name</label>
+                            <input type="text" id="familyName1" placeholder="Family member name" value="Sathiya Moorthi">
+                        </div>
+                        <div class="form-group">
+                            <label for="familyRelation1">Relation</label>
+                            <select id="familyRelation1">
+                                <option>Father</option>
+                                <option>Mother</option>
+                                <option selected>Spouse</option>
+                                <option>Brother</option>
+                                <option>Sister</option>
+                                <option>Son</option>
+                                <option>Daughter</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="familyOccupation1">Occupation</label>
+                            <input type="text" id="familyOccupation1" placeholder="Occupation" value="Business">
+                        </div>
+                        <div class="form-group">
+                            <label for="familyContact1">Contact</label>
+                            <input type="text" id="familyContact1" placeholder="Contact number" value="+91 9876543211">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button class="btn btn-add" id="add-family"><i class="fas fa-plus"></i> Add Family Member</button>
+            
+            <h2><i class="fas fa-graduation-cap"></i> Education</h2>
+            <div id="education-container">
+                <div class="education-item">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="degree">Degree</label>
+                            <input type="text" id="degree" placeholder="Degree/Certificate" value="Master of Business Administration">
+                        </div>
+                        <div class="form-group">
+                            <label for="institution">Institution</label>
+                            <input type="text" id="institution" placeholder="Institution name" value="Indian Institute of Management, Ahmedabad">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="completionYear">Year of Completion</label>
+                            <input type="text" id="completionYear" placeholder="Year" value="2016">
+                        </div>
+                        <div class="form-group">
+                            <label for="percentage">Percentage/CGPA</label>
+                            <input type="text" id="percentage" placeholder="Percentage or CGPA" value="78%">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button class="btn btn-add" id="add-education"><i class="fas fa-plus"></i> Add Education</button>
+            
+            <h2><i class="fas fa-briefcase"></i> Work Experience</h2>
+            <div id="experience-container">
+                <div class="experience-item">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="jobTitle">Job Title</label>
+                            <input type="text" id="jobTitle" placeholder="Job title" value="Senior Manager">
+                        </div>
+                        <div class="form-group">
+                            <label for="company">Company</label>
+                            <input type="text" id="company" placeholder="Company name" value="Global Solutions Pvt. Ltd.">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="startDate">Start Date</label>
+                            <input type="text" id="startDate" placeholder="Month Year" value="July 2016">
+                        </div>
+                        <div class="form-group">
+                            <label for="endDate">End Date</label>
+                            <input type="text" id="endDate" placeholder="Month Year or Present" value="Present">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="jobDescription">Description</label>
+                        <textarea id="jobDescription">Managing a team of 15 professionals, overseeing project execution, and ensuring client satisfaction. Successfully delivered 20+ projects with 95% client satisfaction rate.</textarea>
+                    </div>
+                </div>
+            </div>
+            <button class="btn btn-add" id="add-experience"><i class="fas fa-plus"></i> Add Experience</button>
+            
+            <h2><i class="fas fa-star"></i> Additional Information</h2>
+            <div class="form-group">
+                <label for="hobbies">Hobbies & Interests</label>
+                <textarea id="hobbies">Reading books, playing cricket, photography, travelling, cooking</textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="strengths">Strengths</label>
+                <textarea id="strengths">Leadership, problem-solving, communication skills, team management, adaptability</textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="declaration">Declaration</label>
+                <textarea id="declaration">I hereby declare that the information furnished above is true to the best of my knowledge and belief.</textarea>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="place">Place</label>
+                    <input type="text" id="place" placeholder="City" value="New Delhi">
+                </div>
+                <div class="form-group">
+                    <label for="date">Date</label>
+                    <input type="text" id="date" placeholder="DD/MM/YYYY" value="15/10/2023">
+                </div>
+            </div>
+        </section>
+
+        <!-- Preview Section -->
+        <section class="preview-section">
+            <div class="preview-header">
+                <h2><i class="fas fa-eye"></i> Bio-Data Preview</h2>
+                <div class="theme-selector">
+                    <div class="theme-option active" data-theme="traditional" style="background-color: #8b0000;"></div>
+                    <div class="theme-option" data-theme="modern" style="background-color: #2c786c;"></div>
+                    <div class="theme-option" data-theme="elegant" style="background-color: #6c5b7b;"></div>
+                    <div class="theme-option" data-theme="minimal" style="background-color: #2c3e50;"></div>
+                </div>
+            </div>
+            
+            <div class="preview-container">
+                <div class="resume-preview">
+                    <div class="resume theme-traditional" id="bio-data">
+                        <!-- Bio-data content will be generated here -->
+                    </div>
+                </div>
+                
+                <div class="action-buttons">
+                    <button class="btn btn-download" id="download-pdf">
+                        <i class="fas fa-download"></i> Export as PDF
+                    </button>
+                    <button class="btn btn-secondary" id="print-resume">
+                        <i class="fas fa-print"></i> Print Bio-Data
+                    </button>
+                    <button class="btn btn-reset" id="reset-form">
+                        <i class="fas fa-redo"></i> Reset Form
+                    </button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+    <script>
+        // Wait for DOM to load
+        document.addEventListener('DOMContentLoaded', function() {
+            // DOM Elements
+            const bioData = document.getElementById('bio-data');
+            const themeOptions = document.querySelectorAll('.theme-option');
+            
+            // Form inputs
+            const fullName = document.getElementById('fullName');
+            const fatherName = document.getElementById('fatherName');
+            const motherName = document.getElementById('motherName');
+            const dateOfBirth = document.getElementById('dateOfBirth');
+            const gender = document.getElementById('gender');
+            const maritalStatus = document.getElementById('maritalStatus');
+            const nationality = document.getElementById('nationality');
+            const phone = document.getElementById('phone');
+            const email = document.getElementById('email');
+            const address = document.getElementById('address');
+            const height = document.getElementById('height');
+            const weight = document.getElementById('weight');
+            const religion = document.getElementById('religion');
+            const languages = document.getElementById('languages');
+            const hobbies = document.getElementById('hobbies');
+            const strengths = document.getElementById('strengths');
+            const declaration = document.getElementById('declaration');
+            const place = document.getElementById('place');
+            const date = document.getElementById('date');
+            
+            // Containers for dynamic fields
+            const familyContainer = document.getElementById('family-container');
+            const educationContainer = document.getElementById('education-container');
+            const experienceContainer = document.getElementById('experience-container');
+            
+            // Buttons
+            const addFamilyBtn = document.getElementById('add-family');
+            const addEducationBtn = document.getElementById('add-education');
+            const addExperienceBtn = document.getElementById('add-experience');
+            const downloadPdfBtn = document.getElementById('download-pdf');
+            const printResumeBtn = document.getElementById('print-resume');
+            const resetFormBtn = document.getElementById('reset-form');
+            
+            // Initialize with default data
+            let familyCount = 1;
+            let educationCount = 1;
+            let experienceCount = 1;
+            
+            // Theme selection
+            themeOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    // Remove active class from all themes
+                    themeOptions.forEach(opt => opt.classList.remove('active'));
+                    // Add active class to clicked theme
+                    this.classList.add('active');
+                    
+                    // Get theme from data attribute
+                    const theme = this.getAttribute('data-theme');
+                    
+                    // Remove all theme classes
+                    bioData.classList.remove('theme-traditional', 'theme-modern', 'theme-elegant', 'theme-minimal');
+                    
+                    // Add selected theme class
+                    bioData.classList.add(`theme-${theme}`);
+                    
+                    // Update bio-data preview
+                    updateBioDataPreview();
+                });
+            });
+            
+            // Update bio-data preview function
+            function updateBioDataPreview() {
+                // Get all form values
+                const bioDataInfo = {
+                    fullName: fullName.value || 'Your Name',
+                    fatherName: fatherName.value || 'Father\'s Name',
+                    motherName: motherName.value || 'Mother\'s Name',
+                    dateOfBirth: dateOfBirth.value || 'DD/MM/YYYY',
+                    gender: gender.value || 'Gender',
+                    maritalStatus: maritalStatus.value || 'Marital Status',
+                    nationality: nationality.value || 'Nationality',
+                    phone: phone.value || 'Phone Number',
+                    email: email.value || 'Email Address',
+                    address: address.value || 'Current Address',
+                    height: height.value || 'Height',
+                    weight: weight.value || 'Weight',
+                    religion: religion.value || 'Religion',
+                    languages: languages.value || 'Languages Known',
+                    hobbies: hobbies.value || 'Hobbies & Interests',
+                    strengths: strengths.value || 'Strengths',
+                    declaration: declaration.value || 'Declaration',
+                    place: place.value || 'Place',
+                    date: date.value || 'Date',
+                    family: [],
+                    education: [],
+                    experience: []
+                };
+                
+                // Get family information
+                const familyItems = familyContainer.querySelectorAll('.family-item');
+                familyItems.forEach(item => {
+                    const name = item.querySelector('input[placeholder="Family member name"]').value || 'Name';
+                    const relation = item.querySelector('select').value || 'Relation';
+                    const occupation = item.querySelector('input[placeholder="Occupation"]').value || 'Occupation';
+                    const contact = item.querySelector('input[placeholder="Contact number"]').value || 'Contact';
+                    
+                    bioDataInfo.family.push({
+                        name, relation, occupation, contact
+                    });
+                });
+                
+                // Get education
+                const educationItems = educationContainer.querySelectorAll('.education-item');
+                educationItems.forEach(item => {
+                    const degree = item.querySelector('input[placeholder="Degree/Certificate"]').value || 'Degree';
+                    const institution = item.querySelector('input[placeholder="Institution name"]').value || 'Institution';
+                    const completionYear = item.querySelector('input[placeholder="Year"]').value || 'Year';
+                    const percentage = item.querySelector('input[placeholder="Percentage or CGPA"]').value || 'Percentage/CGPA';
+                    
+                    bioDataInfo.education.push({
+                        degree, institution, completionYear, percentage
+                    });
+                });
+                
+                // Get experience
+                const experienceItems = experienceContainer.querySelectorAll('.experience-item');
+                experienceItems.forEach(item => {
+                    const jobTitle = item.querySelector('input[placeholder="Job title"]').value || 'Job Title';
+                    const company = item.querySelector('input[placeholder="Company name"]').value || 'Company';
+                    const startDate = item.querySelector('input[placeholder="Month Year"]').value || 'Start Date';
+                    const endDate = item.querySelector('input[placeholder="Month Year or Present"]').value || 'End Date';
+                    const description = item.querySelector('textarea').value || 'Description';
+                    
+                    bioDataInfo.experience.push({
+                        jobTitle, company, startDate, endDate, description
+                    });
+                });
+                
+                // Generate HTML for bio-data
+                let bioDataHTML = `
+                    <div class="bio-header">
+                        <div class="photo-placeholder"><img src="photo1.jpg" class="photo"><br>
+                        
+                        </div>
+                        <h1>PERSONAL BIO-DATA</h1>
+                        <div class="personal-info">
+                            <div><i class="fas fa-user"></i> ${bioDataInfo.fullName}</div>
+                            <div><i class="fas fa-phone"></i> ${bioDataInfo.phone}</div>
+                            <div><i class="fas fa-envelope"></i> ${bioDataInfo.email}</div>
+                            <div><i class="fas fa-map-marker-alt"></i> ${bioDataInfo.address.split(',')[0]}</div>
+                        </div>
+                    </div>
+                    
+                    <div class="bio-section">
+                        <h2>Personal Details</h2>
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <div class="info-label">Father's Name:</div>
+                                <div class="info-value">${bioDataInfo.fatherName}</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">Mother's Name:</div>
+                                <div class="info-value">${bioDataInfo.motherName}</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">Date of Birth:</div>
+                                <div class="info-value">${bioDataInfo.dateOfBirth}</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">Gender:</div>
+                                <div class="info-value">${bioDataInfo.gender}</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">Marital Status:</div>
+                                <div class="info-value">${bioDataInfo.maritalStatus}</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">Nationality:</div>
+                                <div class="info-value">${bioDataInfo.nationality}</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">Religion:</div>
+                                <div class="info-value">${bioDataInfo.religion}</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">Height/Weight:</div>
+                                <div class="info-value">${bioDataInfo.height} / ${bioDataInfo.weight}</div>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Languages Known:</div>
+                            <div class="info-value">${bioDataInfo.languages}</div>
+                        </div>
+                    </div>
+                `;
+                
+                // Add family information
+                if (bioDataInfo.family.length > 0) {
+                    bioDataHTML += `
+                        <div class="bio-section">
+                            <h2>Family Information</h2>
+                            <table class="family-table">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Relation</th>
+                                        <th>Occupation</th>
+                                        <th>Contact</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                    `;
+                    
+                    bioDataInfo.family.forEach(member => {
+                        bioDataHTML += `
+                            <tr>
+                                <td>${member.name}</td>
+                                <td>${member.relation}</td>
+                                <td>${member.occupation}</td>
+                                <td>${member.contact}</td>
+                            </tr>
+                        `;
+                    });
+                    
+                    bioDataHTML += `
+                                </tbody>
+                            </table>
+                        </div>
+                    `;
+                }
+                
+                // Add education
+                if (bioDataInfo.education.length > 0) {
+                    bioDataHTML += `
+                        <div class="bio-section">
+                            <h2>Educational Qualification</h2>
+                            <table class="family-table">
+                                <thead>
+                                    <tr>
+                                        <th>Degree/Certificate</th>
+                                        <th>Institution</th>
+                                        <th>Year of Completion</th>
+                                        <th>Percentage/CGPA</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                    `;
+                    
+                    bioDataInfo.education.forEach(edu => {
+                        bioDataHTML += `
+                            <tr>
+                                <td>${edu.degree}</td>
+                                <td>${edu.institution}</td>
+                                <td>${edu.completionYear}</td>
+                                <td>${edu.percentage}</td>
+                            </tr>
+                        `;
+                    });
+                    
+                    bioDataHTML += `
+                                </tbody>
+                            </table>
+                        </div>
+                    `;
+                }
+                
+                // Add work experience
+                if (bioDataInfo.experience.length > 0) {
+                    bioDataHTML += `
+                        <div class="bio-section">
+                            <h2>Work Experience</h2>
+                    `;
+                    
+                    bioDataInfo.experience.forEach(exp => {
+                        bioDataHTML += `
+                            <div class="info-item" style="margin-bottom: 15px;">
+                                <div class="info-label">${exp.startDate} - ${exp.endDate}:</div>
+                                <div class="info-value">
+                                    <strong>${exp.jobTitle}</strong> at ${exp.company}<br>
+                                    ${exp.description}
+                                </div>
+                            </div>
+                        `;
+                    });
+                    
+                    bioDataHTML += `</div>`;
+                }
+                
+                // Add additional information
+                bioDataHTML += `
+                    <div class="bio-section">
+                        <h2>Additional Information</h2>
+                        <div class="info-item">
+                            <div class="info-label">Hobbies & Interests:</div>
+                            <div class="info-value">${bioDataInfo.hobbies}</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Strengths:</div>
+                            <div class="info-value">${bioDataInfo.strengths}</div>
+                        </div>
+                    </div>
+                    
+                    <div class="declaration">
+                        <p><strong>Declaration:</strong> ${bioDataInfo.declaration}</p>
+                        <div class="info-item" style="margin-top: 15px;">
+                            <div class="info-label">Place:</div>
+                            <div class="info-value">${bioDataInfo.place}</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Date:</div>
+                            <div class="info-value">${bioDataInfo.date}</div>
+                        </div>
+                        <div class="signature-area">
+                            <div class="signature-line">Signature</div>
+                        </div>
+                    </div>
+                `;
+                
+                // Update bio-data preview
+                bioData.innerHTML = bioDataHTML;
+            }
+            
+            // Add family member field
+            addFamilyBtn.addEventListener('click', function() {
+                familyCount++;
+                const newFamily = document.createElement('div');
+                newFamily.className = 'family-item';
+                newFamily.innerHTML = `
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="familyName${familyCount}">Name</label>
+                            <input type="text" id="familyName${familyCount}" placeholder="Family member name">
+                        </div>
+                        <div class="form-group">
+                            <label for="familyRelation${familyCount}">Relation</label>
+                            <select id="familyRelation${familyCount}">
+                                <option>Father</option>
+                                <option>Mother</option>
+                                <option>Spouse</option>
+                                <option>Brother</option>
+                                <option>Sister</option>
+                                <option>Son</option>
+                                <option>Daughter</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="familyOccupation${familyCount}">Occupation</label>
+                            <input type="text" id="familyOccupation${familyCount}" placeholder="Occupation">
+                        </div>
+                        <div class="form-group">
+                            <label for="familyContact${familyCount}">Contact</label>
+                            <input type="text" id="familyContact${familyCount}" placeholder="Contact number">
+                        </div>
+                    </div>
+                    <button type="button" class="btn btn-remove remove-family"><i class="fas fa-trash"></i> Remove Family Member</button>
+                `;
+                
+                familyContainer.appendChild(newFamily);
+                
+                // Add event listener to remove button
+                newFamily.querySelector('.remove-family').addEventListener('click', function() {
+                    if (familyContainer.querySelectorAll('.family-item').length > 1) {
+                        newFamily.remove();
+                        updateBioDataPreview();
+                    } else {
+                        alert('You must have at least one family member.');
+                    }
+                });
+                
+                // Add input event listeners to new fields
+                const inputs = newFamily.querySelectorAll('input, select');
+                inputs.forEach(input => {
+                    input.addEventListener('input', updateBioDataPreview);
+                    input.addEventListener('change', updateBioDataPreview);
+                });
+                
+                updateBioDataPreview();
+            });
+            
+            // Add education field
+            addEducationBtn.addEventListener('click', function() {
+                educationCount++;
+                const newEducation = document.createElement('div');
+                newEducation.className = 'education-item';
+                newEducation.innerHTML = `
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="degree${educationCount}">Degree</label>
+                            <input type="text" id="degree${educationCount}" placeholder="Degree/Certificate">
+                        </div>
+                        <div class="form-group">
+                            <label for="institution${educationCount}">Institution</label>
+                            <input type="text" id="institution${educationCount}" placeholder="Institution name">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="completionYear${educationCount}">Year of Completion</label>
+                            <input type="text" id="completionYear${educationCount}" placeholder="Year">
+                        </div>
+                        <div class="form-group">
+                            <label for="percentage${educationCount}">Percentage/CGPA</label>
+                            <input type="text" id="percentage${educationCount}" placeholder="Percentage or CGPA">
+                        </div>
+                    </div>
+                    <button type="button" class="btn btn-remove remove-education"><i class="fas fa-trash"></i> Remove Education</button>
+                `;
+                
+                educationContainer.appendChild(newEducation);
+                
+                // Add event listener to remove button
+                newEducation.querySelector('.remove-education').addEventListener('click', function() {
+                    if (educationContainer.querySelectorAll('.education-item').length > 1) {
+                        newEducation.remove();
+                        updateBioDataPreview();
+                    } else {
+                        alert('You must have at least one education entry.');
+                    }
+                });
+                
+                // Add input event listeners to new fields
+                const inputs = newEducation.querySelectorAll('input');
+                inputs.forEach(input => {
+                    input.addEventListener('input', updateBioDataPreview);
+                });
+                
+                updateBioDataPreview();
+            });
+            
+            // Add experience field
+            addExperienceBtn.addEventListener('click', function() {
+                experienceCount++;
+                const newExperience = document.createElement('div');
+                newExperience.className = 'experience-item';
+                newExperience.innerHTML = `
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="jobTitle${experienceCount}">Job Title</label>
+                            <input type="text" id="jobTitle${experienceCount}" placeholder="Job title">
+                        </div>
+                        <div class="form-group">
+                            <label for="company${experienceCount}">Company</label>
+                            <input type="text" id="company${experienceCount}" placeholder="Company name">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="startDate${experienceCount}">Start Date</label>
+                            <input type="text" id="startDate${experienceCount}" placeholder="Month Year">
+                        </div>
+                        <div class="form-group">
+                            <label for="endDate${experienceCount}">End Date</label>
+                            <input type="text" id="endDate${experienceCount}" placeholder="Month Year or Present">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="jobDescription${experienceCount}">Description</label>
+                        <textarea id="jobDescription${experienceCount}" placeholder="Describe your role and responsibilities"></textarea>
+                    </div>
+                    <button type="button" class="btn btn-remove remove-experience"><i class="fas fa-trash"></i> Remove Experience</button>
+                `;
+                
+                experienceContainer.appendChild(newExperience);
+                
+                // Add event listener to remove button
+                newExperience.querySelector('.remove-experience').addEventListener('click', function() {
+                    if (experienceContainer.querySelectorAll('.experience-item').length > 1) {
+                        newExperience.remove();
+                        updateBioDataPreview();
+                    } else {
+                        alert('You must have at least one experience entry.');
+                    }
+                });
+                
+                // Add input event listeners to new fields
+                const inputs = newExperience.querySelectorAll('input, textarea');
+                inputs.forEach(input => {
+                    input.addEventListener('input', updateBioDataPreview);
+                });
+                
+                updateBioDataPreview();
+            });
+            
+            // Download PDF
+            downloadPdfBtn.addEventListener('click', function() {
+                const bioDataElement = document.getElementById('bio-data');
+                
+                // Show loading state
+                const originalText = downloadPdfBtn.innerHTML;
+                downloadPdfBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Generating PDF...';
+                downloadPdfBtn.disabled = true;
+                
+                html2canvas(bioDataElement, {
+                    scale: 2,
+                    useCORS: true,
+                    logging: false
+                }).then(canvas => {
+                    const imgData = canvas.toDataURL('photo1.jpg');
+                    const { jsPDF } = window.jspdf;
+                    const pdf = new jsPDF('p', 'mm', 'a4');
+                    
+                    const imgWidth = 210;
+                    const pageHeight = 297;
+                    const imgHeight = canvas.height * imgWidth / canvas.width;
+                    
+                    let heightLeft = imgHeight;
+                    let position = 0;
+                    
+                    pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
+                    heightLeft -= pageHeight;
+                    
+                    // Add additional pages if needed
+                    while (heightLeft >= 0) {
+                        position = heightLeft - imgHeight;
+                        pdf.addPage();
+                        pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
+                        heightLeft -= pageHeight;
+                    }
+                    
+                    // Save the PDF
+                    pdf.save(`${fullName.value || 'biodata'}_bio-data.pdf`);
+                    
+                    // Restore button state
+                    downloadPdfBtn.innerHTML = originalText;
+                    downloadPdfBtn.disabled = false;
+                }).catch(error => {
+                    console.error('Error generating PDF:', error);
+                    alert('Error generating PDF. Please try again.');
+                    
+                    // Restore button state
+                    downloadPdfBtn.innerHTML = originalText;
+                    downloadPdfBtn.disabled = false;
+                });
+            });
+            
+            // Print bio-data
+            printResumeBtn.addEventListener('click', function() {
+                const bioDataContent = document.getElementById('bio-data').innerHTML;
+                const originalContent = document.body.innerHTML;
+                
+                document.body.innerHTML = bioDataContent;
+                window.print();
+                document.body.innerHTML = originalContent;
+                
+                // Re-initialize event listeners after restoring content
+                window.location.reload();
+            });
+            
+            // Reset form
+            resetFormBtn.addEventListener('click', function() {
+                if (confirm('Are you sure you want to reset all form data? This cannot be undone.')) {
+                    // Reset all form inputs to empty
+                    document.querySelectorAll('input[type="text"], input[type="email"], textarea').forEach(input => {
+                        input.value = '';
+                    });
+                    
+                    // Reset selects to first option
+                    document.querySelectorAll('select').forEach(select => {
+                        select.selectedIndex = 0;
+                    });
+                    
+                    // Remove all but first family, education, and experience
+                    while (familyContainer.children.length > 1) {
+                        familyContainer.lastChild.remove();
+                    }
+                    
+                    while (educationContainer.children.length > 1) {
+                        educationContainer.lastChild.remove();
+                    }
+                    
+                    while (experienceContainer.children.length > 1) {
+                        experienceContainer.lastChild.remove();
+                    }
+                    
+                    // Reset counts
+                    familyCount = 1;
+                    educationCount = 1;
+                    experienceCount = 1;
+                    
+                    // Update preview with empty data
+                    updateBioDataPreview();
+                    
+                    alert('Form has been reset.');
+                }
+            });
+            
+            // Add event listeners to all existing form inputs
+            const formInputs = document.querySelectorAll('input, textarea, select');
+            formInputs.forEach(input => {
+                input.addEventListener('input', updateBioDataPreview);
+                input.addEventListener('change', updateBioDataPreview);
+            });
+            
+            // Initial update of bio-data preview
+            updateBioDataPreview();
+        });
+    </script>
+</body>
+</html>
